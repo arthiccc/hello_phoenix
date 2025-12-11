@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <title>Hello Phoenix - Getting Started</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --primary: #f97316;
+        --primary-dark: #ea580c;
+        --secondary: #6d28d9;
+        --bg-dark: #0f172a;
+        --bg-card: #1e293b;
+        --text-light: #f1f5f9;
+        --text-muted: #94a3b8;
+        --gradient: linear-gradient(135deg, #f97316 0%, #ea580c 50%, #c2410c 100%);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, sans-serif;
+        background: var(--bg-dark);
+        color: var(--text-light);
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+      }
+
+      .hero {
+        text-align: center;
+        padding: 4rem 0;
+        background: var(--gradient);
+        border-radius: 20px;
+        margin-bottom: 3rem;
+        box-shadow: 0 20px 40px rgba(249, 115, 22, 0.2);
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .hero .subtitle {
+        font-size: 1.25rem;
+        opacity: 0.9;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .feature-card {
+        background: var(--bg-card);
+        border-radius: 16px;
+        padding: 2rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid rgba(249, 115, 22, 0.1);
+      }
+
+      .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(249, 115, 22, 0.15);
+        border-color: rgba(249, 115, 22, 0.3);
+      }
+
+      .feature-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+        color: var(--primary);
+      }
+
+      .feature-card p {
+        color: var(--text-muted);
+      }
+
+      .links, .resources {
+        background: var(--bg-card);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(249, 115, 22, 0.1);
+      }
+
+      .links h2, .resources h2 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--primary);
+      }
+
+      .links ul, .resources ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .links a, .resources a {
+        color: var(--text-light);
+        text-decoration: none;
+        padding: 0.75rem 1rem;
+        background: var(--bg-dark);
+        border-radius: 8px;
+        display: inline-block;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .links a:hover, .resources a:hover {
+        background: var(--primary);
+        color: white;
+      }
+
+      /* Greeting Page Styles */
+      .greeting-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        padding: 2rem;
+      }
+
+      .greeting-card {
+        background: var(--bg-card);
+        border-radius: 24px;
+        padding: 4rem;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(249, 115, 22, 0.2);
+        animation: fadeInUp 0.6s ease-out;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .greeting-card .greeting {
+        font-size: 3.5rem;
+        background: var(--gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 1rem;
+      }
+
+      .greeting-card .message {
+        font-size: 1.25rem;
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+      }
+
+      .greeting-card .timestamp {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        opacity: 0.7;
+        margin-bottom: 2rem;
+      }
+
+      .back-link {
+        display: inline-block;
+        padding: 0.75rem 2rem;
+        background: var(--gradient);
+        color: white;
+        text-decoration: none;
+        border-radius: 12px;
+        font-weight: 500;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .back-link:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+      }
+
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2rem;
+        }
+
+        .greeting-card {
+          padding: 2rem;
+        }
+
+        .greeting-card .greeting {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <%= @inner_content %>
+  </body>
+</html>
